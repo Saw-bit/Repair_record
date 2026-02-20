@@ -22,6 +22,7 @@ interface SystemReminder {
 export default function App() {
   const [systemName, setSystemName] = useState('');
   const [workNotes, setWorkNotes] = useState('');
+  const [manualDate, setManualDate] = useState('');
   const [logEntries, setLogEntries] = useState<LogEntry[]>([]);
   const [reminders, setReminders] = useState<SystemReminder[]>([]);
 
@@ -62,11 +63,12 @@ export default function App() {
       id: Date.now().toString(),
       systemName,
       workNotes,
-      date: new Date().toISOString().split('T')[0],
+      date: manualDate || new Date().toISOString().split('T')[0],
     };
     setLogEntries(prev => [newEntry, ...prev]);
     setSystemName('');
     setWorkNotes('');
+    setManualDate('');
   };
 
   const handleCopyReport = () => {
@@ -125,6 +127,13 @@ export default function App() {
             value={workNotes}
             onChange={(e) => setWorkNotes(e.target.value)}
           ></textarea>
+          <input
+            type="date"
+            id="manualDate"
+            className="w-full p-3 rounded-xl bg-gray-700/50 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            value={manualDate}
+            onChange={(e) => setManualDate(e.target.value)}
+          />
           <button
             onClick={handleSave}
             className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition duration-200"
