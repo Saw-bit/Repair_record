@@ -1,0 +1,5 @@
+{
+  "name": "Smart Ship Electrical Log",
+  "description": "A smart electrical log for ships, featuring offline memory, smart reminders, and reporting.",
+  "requestFramePermissions": []
+}
